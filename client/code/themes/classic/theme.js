@@ -904,7 +904,7 @@ function chatUserInterface (userOptions) { //5/2/26 by Claude + DW -- classic th
 				if (theTitle === undefined || theTitle.length === 0) {
 					return;
 					}
-				if (theLink !== undefined && theLink.length > 0) { //6/29/26 by CC -- #118: an external link the writer added -- keep opening it in a new tab
+				if (theLink !== undefined && /^https?:\/\//i.test (theLink)) { //6/29/26 by CC -- #118: an external link the writer added -- keep opening it in a new tab
 					const aTitle = $('<a></a>').attr ("href", theLink).attr ("target", "_blank").attr ("rel", "noopener noreferrer").text (theTitle);
 					divEl.append (aTitle);
 					}
@@ -1837,7 +1837,7 @@ function chatUserInterface (userOptions) { //5/2/26 by Claude + DW -- classic th
 							divProfileHeader.append ($('<div class="divProfilePageDescription"></div>').text (prefs.myFeedDescription));
 							}
 						if (prefs.myFeedLink !== undefined) {
-							divProfileHeader.append ($('<a class="aProfilePageLink" target="_blank"></a>').attr ("href", prefs.myFeedLink).text (prefs.myFeedLink));
+							divProfileHeader.append ($('<a class="aProfilePageLink" target="_blank"></a>').attr ("href", /^https?:\/\//i.test (prefs.myFeedLink) ? prefs.myFeedLink : "#").text (prefs.myFeedLink));
 							}
 						divProfile.append (divProfileHeader);
 
