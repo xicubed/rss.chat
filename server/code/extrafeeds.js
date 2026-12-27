@@ -122,7 +122,9 @@ function absolutizeUrls (htmltext, baseUrl) { //8/4/26 by CC -- feeds in the wil
 	}
 function convertEntry (feedConfig, channel, entry) {
 	const guid = entry.guid || entry.link;
-	const link = entry.link || ((typeof guid === "string" && guid.indexOf ("http") === 0) ? guid : undefined);
+	const link = [entry.link, guid, channel.link, feedConfig.xmlUrl].find (function (url) { //only real web addresses -- a feed could send javascript: here
+	return ((typeof url === "string") && /^https?:\/\//i.test (url));
+		});
 	const item = {
 		id: hashGuid (guid),
 		guid,
