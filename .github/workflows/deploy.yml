@@ -1,8 +1,8 @@
 name: Deploy to perstitio.us
 
-# Pushing to main ships the server. The runner joins the tailnet with an
-# ephemeral Tailscale key, then SSHes to the box over its private 100.x
-# address (public port 22 stays locked to the owner's IP) and runs
+# Pushing to main ships the server. The runner joins the tailnet with a
+# Tailscale OAuth client (tag:ci), then SSHes to the box over its private
+# 100.x address (public port 22 stays locked to the owner's IP) and runs
 # pull + install + restart.
 
 on:
@@ -17,11 +17,14 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Join tailnet
         uses: tailscale/github-action@v3
         with:
-          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
 
       - name: Deploy over SSH
         env:
@@ -35,6 +38,7 @@ jobs:
           ssh -i ~/.ssh/deploy_key \
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=accept-new \
+            -o ConnectTimeout=20 \
             "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' <<'REMOTE'
           set -e
           cd ~/rss.chat
