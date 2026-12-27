@@ -46,6 +46,9 @@ function getSourceInfo (entry) { //the item's <source> element: author name and 
 	return ({name: source._, feedUrl: (source.$ !== undefined) ? source.$.url : undefined});
 	}
 function fetchAvatar (sourceFeedUrl) { //resolves and caches; safe to call repeatedly
+	if (!/^https:\/\/([a-z0-9-]+\.)+[a-z]{2,}\/users\/[^\/?#]+\/rss\.xml$/i.test (sourceFeedUrl)) { //the address comes from inside someone else's feed -- only fetch rss.chat-style user feeds, never IPs or local names
+		return (Promise.resolve ());
+		}
 	if (avatarCache.has (sourceFeedUrl)) {
 		return (Promise.resolve ());
 		}
