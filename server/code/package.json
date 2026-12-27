@@ -20,7 +20,7 @@
 		"shiki": "4.3.1",
 		"sanitize-html": "2.17.6",
 		"rss-parser": "3.13.0",
-		"better-sqlite3": "11.10.0",
+		"better-sqlite3": "12.11.1",
 		"daveappserver": "*",
 		"daverss": "*",
 		"davesql": "*",
